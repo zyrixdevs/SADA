@@ -53,7 +53,7 @@ jobs:
           fi
           echo "ref=$ref" >> "$GITHUB_OUTPUT"
       - name: Check out validated tag
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ steps.validate.outputs.ref }}
           fetch-depth: 0
@@ -138,7 +138,7 @@ jobs:
       CARGO_BUILD_JOBS: "1"
     steps:
       - name: Check out validated tag
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ needs.validate-ref.outputs.ref }}
           fetch-depth: 0
@@ -245,7 +245,7 @@ jobs:
           cp target/release/sada "dist/sada-${TAG}-x86_64-unknown-linux-gnu"
           sha256sum "dist/sada-${TAG}-x86_64-unknown-linux-gnu" dist/sbom.cdx.json > dist/SHA256SUMS
       - name: Upload release artifacts
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: release-artifacts-${{ needs.validate-ref.outputs.ref }}
           path: dist/
@@ -266,13 +266,13 @@ jobs:
       contents: write
     steps:
       - name: Download workflow artifacts
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: release-artifacts-${{ needs.validate-ref.outputs.ref }}
           path: release-artifacts
       - name: Attach artifacts to an unpublished draft release
         # zizmor: ignore[superfluous-actions] release policy requires a pinned third-party draft-only uploader
-        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2.6.2
+        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
         with:
           tag_name: ${{ needs.validate-ref.outputs.ref }}
           name: ${{ needs.validate-ref.outputs.ref }} draft artifacts
